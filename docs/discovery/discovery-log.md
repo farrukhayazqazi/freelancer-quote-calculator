@@ -2,7 +2,7 @@
 
 A record of product discovery for the Freelance Quote Calculator. **This is not a specification.** Terminology lives in `/CONTEXT.md`. The assignment brief (`/assignment.md`) is the source of truth for constraints and deliverables.
 
-**Status: discovery complete (2026-12-01). Ready for specification.** The specification starts only on the product owner's explicit instruction.
+**Status: discovery complete (2026-12-01). Specification written in `docs/specification.md`**, which also resolves the remaining working assumptions and Q-8, Q-10 and Q-11.
 
 Each entry is marked as one of:
 - **Confirmed decision (D-n)**: agreed with the product owner during discovery.
@@ -129,7 +129,7 @@ The breakdown shows each Task's name and hours, Total Estimated Hours, a single 
 ### Using and keeping the Quote
 - **D-28: Copy Quote.** One action copies the complete breakdown as text, including the Quote Total and currency, for the Freelancer to paste into an email or message. No PDF generation.
 - **D-29: The current Quote survives a page refresh in the same browser.** There are no accounts, no cloud storage and no Quote history. Only the current Quote is kept.
-- **D-30: New Quote with confirmation.** A New Quote action asks for confirmation before clearing the current Quote. A new Quote starts blank, with Contingency at 10%. Whether the Hourly Rate and currency are kept is open (Q-10).
+- **D-30: New Quote with confirmation.** A New Quote action asks for confirmation before clearing the current Quote. *Amended during specification (2026-12-01, product-owner decision, resolves Q-10):* New Quote keeps the Hourly Rate and currency, clears the Project Name, Tasks and Expenses, and resets Contingency to 10%. Originally recorded as "a new Quote starts blank". See `docs/specification.md`.
 
 ---
 
@@ -164,7 +164,7 @@ The breakdown shows each Task's name and hours, Total Estimated Hours, a single 
 *Details for the specification to settle. None of them change the product's shape.*
 
 - **Q-8: The exact upper limits for each numeric input** (D-25). Indicative values: Hourly Rate ≤ 10,000; Estimated Hours per Task ≤ 10,000; Expense ≤ 1,000,000; Contingency ≤ 100%.
-- **Q-10: Does New Quote keep the Hourly Rate and currency?** Recommended: yes. They rarely change between projects, and re-entering them is friction. Everything else would be cleared and Contingency reset to 10%. As currently confirmed (D-30), a new Quote is blank.
+- ~~**Q-10: Does New Quote keep the Hourly Rate and currency?**~~ Resolved in specification: yes (D-30 amended).
 - **Q-11: The exact format of the copied text** (within A-16).
 
 Resolved during discovery: ~~Q-1~~ (D-7 to D-12); ~~Q-2~~ (D-13 to D-15); ~~Q-3~~ (D-28); ~~Q-4~~ (D-29); ~~Q-5~~ (D-30); ~~Q-6~~ (D-21); ~~Q-7~~ (D-27); ~~Q-9~~ (D-19, D-24).
