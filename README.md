@@ -56,19 +56,19 @@ npm run preview
 
 ## Deploying to GitHub Pages (optional)
 
-`.github/workflows/deploy-pages.yml` installs dependencies, runs the tests, builds and publishes `dist/` to GitHub Pages on every push to `main`.
+`.github/workflows/deploy.yml` runs on every push to `main`, and by hand from the **Actions** tab. It installs dependencies with `npm ci`, runs the tests, type-checks, builds, and publishes `dist/` to GitHub Pages.
 
 1. Push the repository to GitHub.
 2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
 3. The site appears at `https://<owner>.github.io/<repository>/`.
 
-The workflow reads the repository name from GitHub and builds with the Vite base path `/<repository>/`. For a repository named `<owner>.github.io`, it builds with `/`. Nothing needs editing, and local `npm run dev` and `npm run build` keep the base `/`.
+`vite.config.ts` reads the repository name from GitHub Actions and builds with the base path `/<repository>/`. For a repository named `<owner>.github.io`, it builds with `/`. Nothing needs editing, and local `npm run dev` and `npm run build` keep the base `/`.
 
 To check a Pages build locally (example repository name):
 
 ```bash
-npm run build -- --base=/freelancer-quote-calculator/
-npx vite preview --base=/freelancer-quote-calculator/
+npm run build -- --base=/freelance-quote-calculator/
+npx vite preview --base=/freelance-quote-calculator/
 ```
 
 ## Tests and checks
@@ -99,7 +99,7 @@ The tests cover the calculation and validation rules, rounding, formatting, the 
 | `CONTEXT.md` | Glossary of the product's terms |
 | `CLAUDE.md` | Instructions and UI rules given to the AI tool |
 | `.scratch/…/issues/` | The eight implementation tickets |
-| `.github/workflows/deploy-pages.yml` | GitHub Pages build and deploy |
+| `.github/workflows/deploy.yml` | CI/CD: tests, type-check, build and GitHub Pages deploy |
 | `transcripts/` | Full exports of every AI session |
 
 ## Product documents
