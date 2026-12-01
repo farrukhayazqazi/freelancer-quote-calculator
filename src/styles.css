@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/figtree";
+
+/* Light theme only: the shadcn `dark:` classes apply only under a `.dark` class, which the app never sets. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens: the single source of truth for colour, type and radius
+ * (CLAUDE.md, "UI and design rules"). Light theme only. Components use the
+ * Tailwind token classes below, never raw values.
+ *
+ * White surfaces, charcoal type, neutral hairlines. One lime accent, used only
+ * as a fill behind charcoal: the Copy Quote button, the highlighter under a
+ * complete Quote Total, and text selection. The same lime, heavily diluted,
+ * lights the top of the page like soft ambient light and fades into white.
+ */
+
+@theme inline {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-lime: var(--lime);
+  --color-lime-hover: var(--lime-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+
+  /* Helper, error, Reminder lead-in, column heads and the Quote Total label: 13/18px. */
+  --text-helper: 0.8125rem;
+  --text-helper--line-height: 1.125rem;
+  /* The Quote Total amount: the only large type on the page. */
+  --text-total: 2.5rem;
+  --text-total--line-height: 2.75rem;
+
+  --tracking-title: -0.01em;
+  --tracking-total: -0.025em;
+  /* Page max width. */
+  --container-page: 72rem;
+}
+
+/* From lg: the worksheet takes the rest, the Quote sheet is 26rem. */
+@utility grid-cols-workspace {
+  grid-template-columns: minmax(0, 1fr) 26rem;
+}
+
+/* Project row from sm: Project Name | Currency | Hourly Rate. */
+@utility grid-cols-project {
+  grid-template-columns: minmax(0, 1fr) 9rem 10rem;
+}
+
+/*
+ * Task and Expense rows. Each field's label, control and error are placed on
+ * this grid directly (the field wrapper is display: contents), so a long error
+ * spans the row instead of wrapping inside the narrow Hours column.
+ * Below sm: Name on its own line; a compact Hours/Amount and Remove on the next.
+ */
+@utility grid-cols-entry-compact {
+  grid-template-columns: 7rem auto minmax(0, 1fr);
+}
+/* From sm: Name | Hours/Amount | Remove on one line. */
+@utility grid-cols-entry {
+  grid-template-columns: minmax(0, 1fr) 7rem auto;
+}
+
+/* The sticky header is 64px; the Quote sheet sticks 24px below it. */
+@utility top-below-header {
+  top: 5.5rem;
+}
+
+/*
+ * The page's ambient light: opaque white lit by the diluted lime from the top of the
+ * viewport. Fixed, so the sticky header (which uses it too) blends in without a seam.
+ */
+@utility bg-ambient {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(56rem 30rem at 85% 0, var(--wash-strong), transparent 72%),
+    radial-gradient(44rem 26rem at 10% 2rem, var(--wash-soft), transparent 72%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* A highlighter stroke under the lower half of the complete Quote Total. */
+@utility highlight-lime {
+  background-image: linear-gradient(transparent 55%, var(--lime) 55%, var(--lime) 90%, transparent 90%);
+  box-decoration-break: clone;
+  padding-inline: 0.125rem;
+  margin-inline: -0.125rem;
+}
+
+:root {
+  --background: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #18191b;
+  --popover: #ffffff;
+  --popover-foreground: #18191b;
+  /* Hover fills, select highlight, the incomplete summary. */
+  --muted: #f5f5f3;
+
+  /* Charcoal type. */
+  --foreground: #18191b;
+  --secondary-foreground: #46484e;
+  --muted-foreground: #63666d;
+
+  /* Charcoal for focus, links and the default button. */
+  --primary: #18191b;
+  --primary-hover: #33353a;
+  --primary-foreground: #ffffff;
+  --ring: #18191b;
+
+  /* The accent: a fill behind charcoal only (14:1); never text or a border on white. */
+  --lime: #d7f34a;
+  --lime-hover: #c9ec2c;
+
+  /* Lines. */
+  --border: #e7e7e4;
+  --input: #8a8d93;
+
+  /* States. */
+  --destructive: #b42318;
+  --warning: #8a4b06;
+  --warning-surface: #fff6dc;
+
+  /* Ambient light: the accent lime diluted into white, behind the top of the page only. */
+  --wash-strong: color-mix(in oklab, var(--lime) 14%, white);
+  --wash-soft: color-mix(in oklab, var(--lime) 7%, white);
+
+  --radius: 0.375rem;
+}
+
+::selection {
+  background-color: var(--lime);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    @apply font-sans;
+    accent-color: var(--foreground);
+    /* Keeps fields that receive focus clear of the sticky header. */
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-ambient text-foreground text-sm antialiased;
+  }
+  input {
+    caret-color: var(--foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

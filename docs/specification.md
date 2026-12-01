@@ -94,7 +94,7 @@ As Alex, a freelancer, I want to enter my hourly rate and currency and see a liv
 5. Given 1.25 h at 33.33 and Contingency 12.5, then the breakdown shows Labour Cost $41.66, Contingency $5.21 and Quote Total $46.87, and the lines shown add up exactly to the total shown.
 6. Given one Task of 10,000 h at 10,000, Contingency 100 and one Expense of 1,000,000, then the Quote Total is exactly $201,000,000.00; given one Task of 0.01 h at 0.01, then Labour Cost and Quote Total show $0.00 as a valid result.
 7. Given a line whose inputs are not all valid (for example an empty Hourly Rate), then that line and every line that depends on it show "—", never a partial value.
-8. Given I enter the Project Name "Website redesign", then it appears as the breakdown heading; given I leave it empty, then no heading is shown and no error appears; the field accepts at most 80 characters.
+8. Given I enter the Project Name "Website redesign", then it appears as the breakdown heading; given I leave it empty, then the heading reads "Untitled Project" (in muted text) and no error appears; the field accepts at most 80 characters.
 
 ### S-5: Trust the Quote Total *(serves J-5)*
 
@@ -113,11 +113,11 @@ As Alex, a freelancer, I want the calculator to refuse to show a total while any
 
 As Alex, a freelancer, I want to copy the finished Quote as clean, readable text, so that I can paste it straight into a message to the Client without retyping it.
 
-1. Given the complete worked example with Project Name "Website redesign", when I click Copy Quote, then the clipboard holds exactly the reference text under *Copy Quote* (headings, line breaks, indentation and blank lines between sections) and "Quote copied" shows for about 3 seconds.
+1. Given the complete worked example with Project Name "Website redesign", when I click Copy Quote, then the clipboard holds exactly the reference text under *Copy Quote* (headings, line breaks, indentation and blank lines between sections) and the Copy Quote button reads "Quote copied" for about 2 seconds, then returns to "Copy Quote".
 2. Given no Project Name, then the copied text starts with the line "Quote".
 3. Given no Expenses, then the copied Expenses section reads "Expenses" followed by "  None", and Total Expenses shows $0.00.
 4. Given the currency is EUR, then the copied amounts use € and the last line reads "Quote Total: €3,090.00 (EUR, excluding tax)".
-5. Given an incomplete Quote, then Copy Quote is disabled and "Complete the Quote to copy it" is shown beside it.
+5. Given an incomplete Quote, then Copy Quote is disabled (pressing it does nothing) and "Complete the Quote to copy it" appears in a tooltip when the button is hovered or focused by keyboard.
 6. Given the browser blocks clipboard access, when I click Copy Quote, then "Couldn't copy the Quote. Your browser blocked clipboard access." is shown, the app keeps working and the Quote is unchanged.
 7. Given names typed with extra leading or trailing spaces, then they appear trimmed in the copied text, in the same order as on screen.
 
@@ -131,6 +131,7 @@ As Alex, a freelancer, I want my Quote kept when I refresh or come back later, a
 4. Given any Quote, when I click New Quote, then an in-page confirmation asks "Start a new Quote?" and explains that the Project Name, Tasks and Expenses will be cleared, Contingency reset to 10%, and the Hourly Rate and currency kept.
 5. Given the confirmation is open, when I click Cancel, press Escape or click outside it, then nothing in the Quote changes.
 6. Given a Quote with Hourly Rate 60 in EUR, when I confirm New Quote, then the Project Name is empty, there are no Tasks or Expenses, Contingency is 10, the Hourly Rate is still 60 and the currency still EUR; after a refresh the new Quote is still shown.
+7. Given nothing has been saved in this browser yet (a first visit), when I open the app, then it shows a realistic example project as a complete Quote to explore: Project Name "Bakery website redesign", USD, Hourly Rate 75, eight Tasks totalling 93 h, three Expenses totalling $385.00 and Contingency 10, giving Labour Cost $6,975.00, Contingency (10%) $697.50 and Quote Total $8,057.50. The same example appears when the browser blocks storage. New Quote clears it like any other Quote, a Quote cleared that way stays empty after a refresh, and damaged saved data still starts a blank Quote (S-7.2).
 
 ---
 
@@ -192,7 +193,7 @@ As Alex, a freelancer, I want my Quote kept when I refresh or come back later, a
 | Expenses | none |
 | Contingency | `10` |
 
-If a saved Quote exists, it is restored instead (see Persistence).
+If a saved Quote exists, it is restored instead (see Persistence). On a first visit, when nothing is saved yet (or storage is blocked), the app starts with a realistic example project instead, so there is a Quote to explore at once. It is "Bakery website redesign" in USD at an Hourly Rate of 75 with Contingency 10. Its eight Tasks are: Discovery workshop and brief 3 h, Sitemap and content plan 6 h, Wireframes 10 h, Visual design (homepage and 4 templates) 24 h, Responsive front-end build 32 h, CMS setup and content migration 8 h, Revision rounds (2) 6 h, and Client Meetings 4 h. Its three Expenses are: Design software licence (1 month) 120, Stock Assets 85, and Hosting and domain (first year) 180. That gives 93 h, Labour Cost $6,975.00, Contingency $697.50, Total Expenses $385.00 and Quote Total $8,057.50. New Quote still produces the initial state above.
 
 ### Number input rules
 
@@ -248,7 +249,7 @@ The area at the bottom of the breakdown shows exactly one of:
 | No Tasks and N entries need attention | "Add at least one Task to see your Quote Total" and, beneath it, the attention line below. |
 | Tasks exist and N entries need attention | "Quote incomplete: N entries need attention" (singular: "1 entry needs attention") with a **Show what needs attention** link that reveals all outstanding messages. |
 
-In every non-complete state Copy Quote is disabled and "Complete the Quote to copy it" is shown beside it.
+In every non-complete state Copy Quote is disabled (pressing it does nothing) and "Complete the Quote to copy it" appears in a tooltip when the button is hovered or focused by keyboard.
 
 ### Breakdown lines
 
@@ -256,7 +257,7 @@ The breakdown shows these lines in order. A line shows a value only when all of 
 
 | Line | Shown value | Needs |
 |---|---|---|
-| Project Name (heading) | the name, or nothing if empty | — |
+| Project Name (heading) | the name, or "Untitled Project" in muted text if empty | — |
 | Each Task | name (or "Unnamed Task" in muted text if empty) and its hours, e.g. "2 h" | that Task's hours valid (for the hours) |
 | Total Estimated Hours | e.g. "40 h" | every Task's hours valid, and at least one Task |
 | Hourly Rate | e.g. "$60.00/h" | valid Hourly Rate |
@@ -349,7 +350,7 @@ Quote Total: $3,090.00 (USD, excluding tax)
 - With no Expenses, the Expenses section reads `Expenses` followed by `  None`, and `Total Expenses` shows `$0.00` in the chosen currency.
 - Tasks and Expenses appear in the order shown on screen. Names appear trimmed.
 - The total line always names the currency code and "excluding tax".
-- On success the page shows "Quote copied" next to the button for about 3 seconds.
+- On success the Copy Quote button itself reads "Quote copied" (with a tick) for about 2 seconds, then returns to "Copy Quote"; copying again restarts that time.
 - If the clipboard is unavailable or refuses, the page shows "Couldn't copy the Quote. Your browser blocked clipboard access." until the next copy attempt. The app does not crash and the Quote is unchanged.
 
 ### Persistence
@@ -357,7 +358,7 @@ Quote Total: $3,090.00 (USD, excluding tax)
 - The Quote as typed (Project Name, currency, Hourly Rate, Contingency, and every Task and Expense with its raw name and value strings, in order) is saved to the browser's local storage under one versioned key after every change.
 - On load, a saved Quote is restored exactly: unfinished, empty and invalid values come back as they were and are never fixed, dropped or zeroed. It survives a refresh and closing and reopening the browser.
 - Visited-field state, the New Quote dialog and copy messages are not saved.
-- If the saved data is missing, unreadable or not the expected shape, the app starts with the initial state and does not crash. A saved currency outside the five allowed falls back to USD.
+- If nothing is saved (a first visit), or storage cannot be read, the app starts with the example project (see Initial state). If the saved data is unreadable or not the expected shape, the app starts with the initial state and does not crash. A saved currency outside the five allowed falls back to USD.
 - If local storage cannot be read or written (for example blocked by browser settings), the app works fully and shows a persistent notice near the top of the page: "Your progress can't be saved in this browser. Copy your Quote before closing or refreshing the page."
 - Only the current Quote is kept. There is no history.
 

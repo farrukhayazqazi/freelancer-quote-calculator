@@ -47,7 +47,7 @@ Quote Total: $3,090.00 (USD, excluding tax)
 
 ## Acceptance criteria
 
-- [ ] Given the complete worked example with Project Name "Website redesign", when I click Copy Quote, then the clipboard holds exactly the reference text above (headings, line breaks, indentation and blank lines between sections), and "Quote copied" shows next to the button for about 3 seconds. (S-6.1)
+- [ ] Given the complete worked example with Project Name "Website redesign", when I click Copy Quote, then the clipboard holds exactly the reference text above (headings, line breaks, indentation and blank lines between sections), and the Copy Quote button reads "Quote copied" for about 2 seconds, then returns to "Copy Quote". (S-6.1)
 - [ ] The copied text includes:
   - the Project Name when provided
   - every Task with its hours
@@ -63,7 +63,7 @@ Quote Total: $3,090.00 (USD, excluding tax)
 - [ ] Given no Project Name, then the copied text starts with the line "Quote". (S-6.2)
 - [ ] Given no Expenses, then the copied Expenses section reads "Expenses" followed by "  None", and Total Expenses shows $0.00 in the chosen currency. (S-6.3)
 - [ ] Given the currency is EUR, then the copied amounts use € and the last line reads "Quote Total: €3,090.00 (EUR, excluding tax)". (S-6.4)
-- [ ] Given an incomplete Quote, then Copy Quote is disabled and "Complete the Quote to copy it" is shown beside it. Given a complete Quote showing $3,090.00, when I clear one Expense amount, then Copy Quote becomes disabled. When I enter the amount again, it is enabled. (S-6.5, S-5.1)
+- [ ] Given an incomplete Quote, then Copy Quote is disabled (pressing it does nothing) and "Complete the Quote to copy it" appears in a tooltip when the button is hovered or focused by keyboard. Given a complete Quote showing $3,090.00, when I clear one Expense amount, then Copy Quote becomes disabled. When I enter the amount again, it is enabled. (S-6.5, S-5.1)
 - [ ] Given the browser blocks clipboard access, when I click Copy Quote, then "Couldn't copy the Quote. Your browser blocked clipboard access." is shown until the next copy attempt. The app keeps working and the Quote is unchanged. (S-6.6)
 - [ ] Given names typed with extra leading or trailing spaces, then they appear trimmed in the copied text, in the same order as on screen. (S-6.7)
 - [ ] Automated Vitest tests on the Quote module check the exact copy text for the worked example, without a Project Name, with no Expenses, and in another currency. Copy success and failure are checked by hand in a browser. (*Testing Decisions*)

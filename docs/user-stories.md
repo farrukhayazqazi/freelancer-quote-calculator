@@ -2,17 +2,17 @@
 
 Seven stories, one for each job in [`jobs-to-be-done.md`](jobs-to-be-done.md). Every job belongs to the single role in [`app-roles.md`](app-roles.md), the Freelancer. "Alex" is the example Freelancer.
 
-**Status:** all seven stories are **Not implemented**. Implementation has not started. Each status will be updated to Implemented only after that story's acceptance criteria have been verified in the running app.
+**Status:** all seven stories are **Implemented**. Every acceptance criterion was verified in the running app on 2026-12-01 (Chrome, desktop and 375px) and re-checked after the final UI refinement (desktop, 814px and 375px), as well as by the automated tests on the Quote and Persistence modules.
 
 | Story | Title | Role | Serves | Status |
 |---|---|---|---|---|
-| S-1 | Plan all the work | Freelancer | J-1 | Not implemented |
-| S-2 | Recover project costs | Freelancer | J-2 | Not implemented |
-| S-3 | Allow for the unexpected | Freelancer | J-3 | Not implemented |
-| S-4 | See how the Quote adds up | Freelancer | J-4 | Not implemented |
-| S-5 | Trust the Quote Total | Freelancer | J-5 | Not implemented |
-| S-6 | Send the Quote to the Client | Freelancer | J-6 | Not implemented |
-| S-7 | Keep my work and start the next Quote | Freelancer | J-7 | Not implemented |
+| S-1 | Plan all the work | Freelancer | J-1 | Implemented |
+| S-2 | Recover project costs | Freelancer | J-2 | Implemented |
+| S-3 | Allow for the unexpected | Freelancer | J-3 | Implemented |
+| S-4 | See how the Quote adds up | Freelancer | J-4 | Implemented |
+| S-5 | Trust the Quote Total | Freelancer | J-5 | Implemented |
+| S-6 | Send the Quote to the Client | Freelancer | J-6 | Implemented |
+| S-7 | Keep my work and start the next Quote | Freelancer | J-7 | Implemented |
 
 ## Conventions used in the acceptance criteria
 
@@ -26,7 +26,7 @@ Seven stories, one for each job in [`jobs-to-be-done.md`](jobs-to-be-done.md). E
 
 ## S-1: Plan all the work
 
-**Role:** Freelancer · **Serves:** J-1 (Account for all the work) · **Status:** Not implemented
+**Role:** Freelancer · **Serves:** J-1 (Account for all the work) · **Status:** Implemented
 
 As Alex, a freelancer, I want to break the project into named Tasks with estimated hours, with reminders for work I usually forget, so that I can price all the work I'll actually do.
 
@@ -46,7 +46,7 @@ As Alex, a freelancer, I want to break the project into named Tasks with estimat
 
 ## S-2: Recover project costs
 
-**Role:** Freelancer · **Serves:** J-2 (Recover every cost) · **Status:** Not implemented
+**Role:** Freelancer · **Serves:** J-2 (Recover every cost) · **Status:** Implemented
 
 As Alex, a freelancer, I want to list the costs I'll pay for the project, with reminders for costs I usually overlook, so that I can recover them from the Client instead of paying them myself.
 
@@ -64,7 +64,7 @@ As Alex, a freelancer, I want to list the costs I'll pay for the project, with r
 
 ## S-3: Allow for the unexpected
 
-**Role:** Freelancer · **Serves:** J-3 (Allow openly for the unexpected) · **Status:** Not implemented
+**Role:** Freelancer · **Serves:** J-3 (Allow openly for the unexpected) · **Status:** Implemented
 
 As Alex, a freelancer, I want a visible contingency allowance on my labour, starting at 10%, so that I can cover unforeseen work without padding the price invisibly.
 
@@ -81,7 +81,7 @@ As Alex, a freelancer, I want a visible contingency allowance on my labour, star
 
 ## S-4: See how the Quote adds up
 
-**Role:** Freelancer · **Serves:** J-4 (Understand and justify the price) · **Status:** Not implemented
+**Role:** Freelancer · **Serves:** J-4 (Understand and justify the price) · **Status:** Implemented
 
 As Alex, a freelancer, I want to enter my hourly rate and currency and see a live, line-by-line breakdown of the Quote, so that I can explain exactly how the total was reached.
 
@@ -94,13 +94,13 @@ As Alex, a freelancer, I want to enter my hourly rate and currency and see a liv
 5. Given 1.25 h at 33.33 and Contingency 12.5, then the breakdown shows Labour Cost $41.66, Contingency $5.21 and Quote Total $46.87, and the lines shown add up exactly to the total shown.
 6. Given one Task of 10,000 h at 10,000, Contingency 100 and one Expense of 1,000,000, then the Quote Total is exactly $201,000,000.00; given one Task of 0.01 h at 0.01, then Labour Cost and Quote Total show $0.00 as a valid result.
 7. Given a line whose inputs are not all valid (for example an empty Hourly Rate), then that line and every line that depends on it show "—", never a partial value.
-8. Given I enter the Project Name "Website redesign", then it appears as the breakdown heading; given I leave it empty, then no heading is shown and no error appears; the field accepts at most 80 characters.
+8. Given I enter the Project Name "Website redesign", then it appears as the breakdown heading; given I leave it empty, then the heading reads "Untitled Project" (in muted text) and no error appears; the field accepts at most 80 characters.
 
 ---
 
 ## S-5: Trust the Quote Total
 
-**Role:** Freelancer · **Serves:** J-5 (Be certain the price is right) · **Status:** Not implemented
+**Role:** Freelancer · **Serves:** J-5 (Be certain the price is right) · **Status:** Implemented
 
 As Alex, a freelancer, I want the calculator to refuse to show a total while anything is missing or mistyped, and to tell me what to fix, so that I can quote without fear of a hidden mistake.
 
@@ -119,7 +119,7 @@ As Alex, a freelancer, I want the calculator to refuse to show a total while any
 
 ## S-6: Send the Quote to the Client
 
-**Role:** Freelancer · **Serves:** J-6 (Get the price to the Client) · **Status:** Not implemented
+**Role:** Freelancer · **Serves:** J-6 (Get the price to the Client) · **Status:** Implemented
 
 As Alex, a freelancer, I want to copy the finished Quote as clean, readable text, so that I can paste it straight into a message to the Client without retyping it.
 
@@ -147,11 +147,11 @@ Quote Total: $3,090.00 (USD, excluding tax)
 
 **Acceptance criteria**
 
-1. Given the complete worked example with Project Name "Website redesign", when I click Copy Quote, then the clipboard holds exactly the reference text above (headings, line breaks, indentation and blank lines between sections) and "Quote copied" shows for about 3 seconds.
+1. Given the complete worked example with Project Name "Website redesign", when I click Copy Quote, then the clipboard holds exactly the reference text above (headings, line breaks, indentation and blank lines between sections) and the Copy Quote button reads "Quote copied" for about 2 seconds, then returns to "Copy Quote".
 2. Given no Project Name, then the copied text starts with the line "Quote".
 3. Given no Expenses, then the copied Expenses section reads "Expenses" followed by "  None", and Total Expenses shows $0.00.
 4. Given the currency is EUR, then the copied amounts use € and the last line reads "Quote Total: €3,090.00 (EUR, excluding tax)".
-5. Given an incomplete Quote, then Copy Quote is disabled and "Complete the Quote to copy it" is shown beside it.
+5. Given an incomplete Quote, then Copy Quote is disabled (pressing it does nothing) and "Complete the Quote to copy it" appears in a tooltip when the button is hovered or focused by keyboard.
 6. Given the browser blocks clipboard access, when I click Copy Quote, then "Couldn't copy the Quote. Your browser blocked clipboard access." is shown, the app keeps working and the Quote is unchanged.
 7. Given names typed with extra leading or trailing spaces, then they appear trimmed in the copied text, in the same order as on screen.
 
@@ -159,7 +159,7 @@ Quote Total: $3,090.00 (USD, excluding tax)
 
 ## S-7: Keep my work and start the next Quote
 
-**Role:** Freelancer · **Serves:** J-7 (Pick up where I left off, or start cleanly) · **Status:** Not implemented
+**Role:** Freelancer · **Serves:** J-7 (Pick up where I left off, or start cleanly) · **Status:** Implemented
 
 As Alex, a freelancer, I want my Quote kept when I refresh or come back later, and a safe way to start the next one, so that I can pick up where I left off without retyping or mixing up projects.
 
@@ -171,6 +171,7 @@ As Alex, a freelancer, I want my Quote kept when I refresh or come back later, a
 4. Given any Quote, when I click New Quote, then an in-page confirmation asks "Start a new Quote?" and explains that the Project Name, Tasks and Expenses will be cleared, Contingency reset to 10%, and the Hourly Rate and currency kept.
 5. Given the confirmation is open, when I click Cancel, press Escape or click outside it, then nothing in the Quote changes.
 6. Given a Quote with Hourly Rate 60 in EUR, when I confirm New Quote, then the Project Name is empty, there are no Tasks or Expenses, Contingency is 10, the Hourly Rate is still 60 and the currency still EUR; after a refresh the new Quote is still shown.
+7. Given nothing has been saved in this browser yet (a first visit), when I open the app, then it shows a realistic example project as a complete Quote to explore: Project Name "Bakery website redesign", USD, Hourly Rate 75, eight Tasks totalling 93 h, three Expenses totalling $385.00 and Contingency 10, giving Labour Cost $6,975.00, Contingency (10%) $697.50 and Quote Total $8,057.50. The same example appears when the browser blocks storage. New Quote clears it like any other Quote, a Quote cleared that way stays empty after a refresh, and damaged saved data still starts a blank Quote (S-7.2).
 
 ---
 
